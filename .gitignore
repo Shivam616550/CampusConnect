@@ -1,0 +1,9 @@
+node_modules/
+dist/
+**/.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+predictions.jsonl
+campus-connect-ml-main/models/

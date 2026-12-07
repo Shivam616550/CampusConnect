@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <circle cx="48" cy="48" r="47" fill="#fffefa"/>
+  <circle cx="48" cy="48" r="46.5" fill="none" stroke="#e8e9df"/>
+  <text x="48" y="43" fill="#315f49" font-family="Georgia, 'Times New Roman', serif" font-size="29" letter-spacing="-2" text-anchor="middle">CC</text>
+  <text x="48" y="57" fill="#526256" font-family="Arial, sans-serif" font-size="5.2" font-weight="700" letter-spacing=".8" text-anchor="middle">EST. FOR</text>
+  <text x="48" y="65" fill="#526256" font-family="Arial, sans-serif" font-size="5.2" font-weight="700" letter-spacing=".65" text-anchor="middle">STUDENT LIFE</text>
+</svg>
