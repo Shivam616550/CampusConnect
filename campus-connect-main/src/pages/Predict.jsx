@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
-const ML_URL = import.meta.env.VITE_ML_URL || 'http://localhost:8000';
+const ML_API_URL = (import.meta.env.VITE_ML_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
+
 const emptyForm = { cgpa: '8.2', internships: '2', projects: '4', coding_score: '75' };
 
 // FastAPI sends validation errors as { detail: [ { loc: ['body', 'cgpa'], msg: '...' } ] }
@@ -33,7 +34,7 @@ export default function Predict() {
     setLoading(true);
     const slowTimer = setTimeout(() => setSlow(true), 4000);
     try {
-      const res = await fetch(`${ML_URL}/predict`, {
+      const res = await fetch(`${ML_API_URL}/predict`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -47,7 +48,7 @@ export default function Predict() {
       if (!res.ok) throw new Error(readError(data));
       setResult(data);
     } catch (err) {
-      setError(err.message === 'Failed to fetch' ? 'Could not reach the ML service. Is it running on ' + ML_URL + '?' : err.message);
+      setError(err.message === 'Failed to fetch' ? `Could not reach the ML service at ${ML_API_URL}.` : err.message);
     } finally {
       clearTimeout(slowTimer);
       setSlow(false);
